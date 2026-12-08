@@ -1,35 +1,17 @@
-const CACHE_NAME = 'Al-Mawârith v1'; // On change le nom (v1 -> v2) pour forcer le navigateur à voir du neuf
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json'
-];
-
-// Installation : on met les fichiers dans le sac (cache)
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting(); // Force le nouveau service worker à prendre le contrôle immédiatement
-});
-
-// Nettoyage des vieux sacs (caches)
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    })
-  );
-});
-
-// Stratégie : Réseau en priorité, sinon Cache
-// C'est plus sûr pour un débutant car les changements sur GitHub s'affichent vite
+/* Hors ligne : fichiers servis depuis le réseau si possible, sinon depuis le cache. */
+const CACHE = 'mawaarith-v2';
+const FICHIERS = ['./', 'index.html', 'manifest.json', 'assets/style.css', 'assets/calcul.js', 'assets/livre.js', 'assets/app.js', 'icon-192.png', 'icon-512.png', 'fonts/fonts.css',
+  'fonts/inter-latin-wght-normal.woff2', 'fonts/literata-latin-wght-normal.woff2', 'fonts/literata-latin-ext-wght-normal.woff2', 'fonts/literata-latin-wght-italic.woff2', 'fonts/amiri-arabic-400-normal.woff2', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/amiri-latin-400-normal.woff2', 'fonts/amiri-latin-700-normal.woff2'];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+// Ne supprime que les anciens caches de CE site : almeldawy.github.io est partagé avec les livres.
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => (n.startsWith('mawaarith-') || n === 'Al-Mawârith v1') && n !== CACHE).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    fetch(e.request).catch(() => {
-      return caches.match(e.request);
-    })
-  );
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE), garde = await c.match(e.request, { ignoreSearch: true });
+    const reseau = fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; });
+    if (!garde) return reseau.catch(() => c.match('index.html'));
+    reseau.catch(() => {});
+    return Promise.race([reseau.catch(() => garde), new Promise((ok) => setTimeout(() => ok(garde), 2500))]);
+  })());
 });

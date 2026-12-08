@@ -1,451 +1,92 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Al-Mawārīth Expert - Édition Al-Muhaqqiq</title>
- <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#000000">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        :root { --emerald-deep: #064e3b; }
-
-        .dark body { background-color: #020617; color: #f8fafc; }
-        html:not(.dark) body { background-color: #f8fafc; color: #0f172a; }
-
-        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s; }
-        .arabic { font-family: 'Amiri', serif; }
-
-        .glass-card {
-            backdrop-filter: blur(12px);
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-        }
-        html:not(.dark) .glass-card {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
-
-        .input-premium {
-            background: rgba(2, 6, 23, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: inherit;
-        }
-        html:not(.dark) .input-premium {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-        }
-
-        .theme-toggle { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 100; }
-        
-        .lexique-item {
-            padding: 1rem;
-            border-radius: 1.25rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.2s;
-        }
-        html:not(.dark) .lexique-item {
-            background: rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        .lexique-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(16, 185, 129, 0.3);
-        }
-        html:not(.dark) .lexique-item:hover {
-            background: rgba(0, 0, 0, 0.04);
-        }
-
-        .btn-gender-inactive {
-            background-color: rgba(241, 245, 249, 1);
-            border-color: transparent;
-        }
-        .dark .btn-gender-inactive {
-            background-color: rgba(15, 23, 42, 1);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Mawârîth : calcul de l'héritage</title>
+<meta name="description" content="Partage de l'héritage selon Al-Moulakhkhas Al-Fiqhi du Cheikh Sâlih Al-Fawzân : parts, exclusions, 'awl, radd, enfant à naître, disparu. Fonctionne hors ligne, rien n'est envoyé.">
+<meta name="theme-color" content="#162538">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('mawaarith-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body class="min-h-screen">
+<body>
+<header class="tete"><div class="cadre">
+  <div><h1>Al-Mawârîth</h1><p>Le partage de l'héritage selon « Al-Moulakhkhas Al-Fiqhi » du Cheikh Sâlih Al-Fawzân</p></div>
+  <button id="theme" class="discret" type="button">Thème sombre</button>
+</div></header>
+<nav class="onglets" aria-label="Sections"><div class="cadre" role="tablist">
+  <button role="tab" data-vue="calcul">Calcul</button><button role="tab" data-vue="regles">Règles</button><button role="tab" data-vue="exemples">Exemples</button><button role="tab" data-vue="livre">Le livre</button>
+</div></nav>
 
-    <!-- Bandeau d'avertissement -->
-    <div class="bg-amber-500/10 border-b border-amber-500/20 py-3 px-4 text-center">
-        <p class="text-amber-500 text-xs md:text-sm font-medium flex items-center justify-center gap-2">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            Ce simulateur est fourni à titre purement indicatif. Avant toute répartition effective de l'héritage, il est impératif de soumettre votre dossier à un savant ou à une autorité religieuse compétente.
-        </p>
+<main class="cadre">
+<div class="vues">
+<section id="v-calcul">
+  <div class="bloc">
+    <h2>Avant de commencer</h2>
+    <p>N'ajoutez que les proches vivants au moment du décès. Ne comptez pas ceux qui ont un empêchement : leur présence est comme leur absence.</p>
+    <ul>
+      <li>Différence de religion : le musulman et le non-musulman n'héritent pas l'un de l'autre. <button class="lien" data-ch="25">Chapitre</button></li>
+      <li>Meurtre du défunt qui engage la responsabilité de son auteur, même par erreur. <button class="lien" data-ch="26">Chapitre</button></li>
+      <li>Proches morts dans le même accident, sans que l'on sache qui est mort en dernier : ils n'héritent pas les uns des autres. <button class="lien" data-ch="21">Chapitre</button></li>
+    </ul>
+  </div>
+  <div class="bloc">
+    <h2>La personne décédée</h2>
+    <fieldset class="choix" aria-label="La personne décédée"><label><input type="radio" name="sexe" value="h">Un homme</label><label><input type="radio" name="sexe" value="f">Une femme</label></fieldset>
+  </div>
+  <div class="bloc">
+    <h2>Les biens</h2>
+    <p class="note">Facultatif : sans montant, vous obtenez les parts en fractions. <button class="lien" data-ch="4">L'ordre des droits</button></p>
+    <div class="duo argent">
+      <label>Biens laissés<span class="champ"><input id="biens" inputmode="decimal" autocomplete="off"><i>€</i></span></label>
+      <label>Frais funéraires<span class="champ"><input id="frais" inputmode="decimal" autocomplete="off"><i>− €</i></span></label>
     </div>
+    <label>Dettes<small>Envers les gens, et envers Allah : zakât, expiations, vœux, pèlerinage obligatoire.</small><span class="champ"><input id="dettes" inputmode="decimal" autocomplete="off"><i>− €</i></span></label>
+    <label>Legs (testament)<small>Au plus le tiers de ce qui reste après les dettes. Pas de legs en faveur d'un héritier, sauf si les autres l'approuvent. <button type="button" class="lien" data-ch="3">Chapitre</button></small><span class="champ"><input id="legs" inputmode="decimal" autocomplete="off"><i>− €</i></span></label>
+    <label class="case"><input type="checkbox" id="accord"><span>Autoriser un legs supérieur au tiers<small>Seulement si les héritiers l'approuvent après le décès, ou si le défunt n'a aucun héritier.</small></span></label>
+  </div>
+  <div class="bloc"><h2>Conjoint</h2><div data-groupe="epoux epouse"></div>
+    <p class="note">La femme répudiée de façon révocable hérite si son mari meurt pendant son délai de viduité. <button class="lien" data-ch="24">Autres cas de répudiation</button></p></div>
+  <div class="bloc"><h2>Enfants</h2><div data-groupe="fils fille"></div></div>
+  <div class="bloc"><h2>Parents</h2><div data-groupe="pere mere"></div></div>
+  <div class="bloc"><h2>Frères et sœurs</h2><p class="note">Germains : même père et même mère. Consanguins : même père seulement. Utérins : même mère seulement. Comptez-les même si le père est vivant : ils peuvent réduire la part de la mère.</p><div data-groupe="fg sg fc sc fu su"></div></div>
+  <details class="bloc"><summary>Petits-enfants par un fils</summary><p class="note">Les enfants d'une fille n'entrent pas ici : ce sont des dhawû al-arhâm.</p><div data-groupe="pfils pfille apfils apfille"></div></details>
+  <details class="bloc"><summary>Grands-parents</summary><div data-groupe="gpere gmm gmp agm"></div><p class="note">Le grand-père paternel, ou à défaut son père. Arrière-grands-mères héritières : mère de la mère de la mère, mère de la mère du père, mère du père du père. Le père de la mère n'hérite pas ici.</p></details>
+  <details class="bloc"><summary>Neveux, oncles et cousins paternels</summary><div data-groupe="nevg nevc pnevg pnevc ong onc cog coc agnat"></div><p class="note">Hommes seulement, liés au défunt par des hommes. « Agnats plus éloignés » : les plus proches parmi ceux qui ne figurent pas dans la liste.</p></details>
+  <div class="bloc" id="blocAieul" hidden><h2>Grand-père avec les frères et sœurs</h2>
+    <label class="radio"><input type="radio" name="grandPere" value="exclut"><span>Le grand-père exclut les frères et sœurs<small>Avis que le Cheikh Al-Fawzân juge plus proche de la vérité : Abû Bakr, Ibn 'Abbâs, Abû Hanîfah, Ibn Taymiyyah, Ibn al-Qayyim.</small></span></label>
+    <label class="radio"><input type="radio" name="grandPere" value="partage"><span>Il partage avec eux<small>Doctrine de Zayd ibn Thâbit, suivie par Mâlik, Ach-Châfi'î et Ahmad selon l'avis connu de lui.</small></span></label>
+    <button class="lien" data-ch="7">Lire la divergence</button></div>
+  <details class="bloc" id="incertain"><summary>Enfant à naître ou héritier disparu</summary>
+    <p class="note">Chacun reçoit la part dont il est certain, le reste est suspendu. Pour un enfant à naître, il convient d'attendre la naissance si les héritiers l'acceptent.</p>
+    <label>Enfant à naître<select id="aNaitre"></select></label>
+    <label>Héritier disparu<small>Ne le comptez pas plus haut.</small><select id="disparu"></select></label>
+    <p class="note"><button class="lien" data-ch="19">L'enfant conçu</button> · <button class="lien" data-ch="20">Le disparu</button> · <button class="lien" data-ch="18">L'hermaphrodite</button> (non calculé ici)</p></details>
+</section>
 
-    <div class="theme-toggle">
-        <button onclick="toggleTheme()" class="p-3 rounded-2xl glass-card border border-emerald-500/20 text-emerald-500 hover:scale-110 active:scale-95 transition-all">
-            <i id="theme-icon" class="fa-solid fa-moon text-xl"></i>
-        </button>
-    </div>
+<section id="v-regles" hidden>
+  <div class="bloc"><h2>Les parts prescrites</h2><div class="tab"><table><thead><tr><th>Héritier</th><th>Part et condition</th></tr></thead><tbody id="tRegles"></tbody></table></div></div>
+  <div class="bloc"><h2>Les agnats, par ordre de priorité</h2><p>Ils prennent ce qui reste après les parts prescrites. S'il ne reste rien, ils n'ont rien.</p>
+    <ol><li>Le fils, puis le fils du fils, même s'il descend</li><li>Le père, puis le grand-père paternel</li><li>Le frère germain, puis le frère consanguin</li><li>Le fils du frère germain, puis celui du frère consanguin, même s'ils descendent</li><li>L'oncle paternel germain, puis le consanguin, puis leurs fils</li><li>L'affranchisseur (non calculé ici)</li></ol>
+    <p>La fille, la fille du fils et la sœur deviennent agnates avec leur frère : au mâle l'équivalent de la part de deux femelles. Avec les filles, la sœur germaine ou consanguine prend le reste.</p><button class="lien" data-ch="13">La succession par agnation</button></div>
+  <div class="bloc"><h2>Quand le compte ne tombe pas juste</h2><dl>
+    <dt>Al-'Awl</dt><dd>Les parts dépassent la succession : chacune est réduite dans la même proportion. <button class="lien" data-ch="14">Chapitre</button></dd>
+    <dt>Ar-Radd</dt><dd>Il reste un surplus et aucun agnat : il revient aux héritiers à part prescrite, à proportion de leurs parts, sauf aux conjoints. <button class="lien" data-ch="22">Chapitre</button></dd>
+    <dt>Dhawû al-arhâm</dt><dd>Sans agnat ni héritier à part prescrite autre que le conjoint, les autres proches héritent : enfants des filles, oncles et tantes maternels, tantes paternelles… Le livre cite deux méthodes sans trancher, elles ne sont donc pas calculées ici. <button class="lien" data-ch="23">Chapitre</button></dd></dl></div>
+</section>
 
-    <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
-        <header class="text-center mb-12">
-            <h1 class="text-4xl md:text-6xl font-black mb-4">
-                <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-500 to-teal-300">Al-Muhaqqiq</span>
-                <span class="arabic text-emerald-500 ml-2">المُحقِّق</span>
-            </h1>
-            <p class="text-slate-500 dark:text-slate-400 font-light italic">"Le musulman n'hérite pas du non-musulman, et inversement." (Al-Bukhārī)</p>
-        </header>
+<section id="v-exemples" hidden><div class="bloc"><h2>Cas à ouvrir dans le calcul</h2><p class="note">Ouvrir un exemple remplace la famille saisie, pas les montants.</p><ul class="sommaire" id="lExemples"></ul></div></section>
+<section id="v-livre" hidden><div class="bloc" id="livre"></div></section>
+</div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Saisie -->
-            <div class="lg:col-span-7 space-y-6">
-                
-                <!-- Actifs -->
-                <section class="glass-card rounded-3xl p-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-sm font-black uppercase text-emerald-500 flex items-center gap-2">
-                            <i class="fa-solid fa-coins"></i> Patrimoine Net
-                        </h2>
-                        <span class="text-[9px] text-amber-500 bg-amber-500/10 px-2 py-1 rounded font-bold uppercase">⚠️ Ne saisir que les parts des héritiers musulmans</span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="space-y-1">
-                            <span class="text-[10px] text-slate-400">Actif Total (€)</span>
-                            <input type="number" id="total_assets" oninput="updateNet()" class="input-premium w-full p-3 rounded-xl font-bold">
-                        </div>
-                        <div class="space-y-1">
-                            <span class="text-[10px] text-slate-400">Dettes & Legs (Max 1/3) (€)</span>
-                            <input type="number" id="total_debts" oninput="updateNet()" class="input-premium w-full p-3 rounded-xl font-bold border-red-500/20">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Configuration Humaine -->
-                <section class="glass-card rounded-3xl p-6 space-y-6">
-                    <div class="grid grid-cols-2 gap-4">
-                        <button onclick="setGender('male')" id="gm" class="p-4 rounded-2xl border-2 border-blue-500 bg-blue-500/10 flex flex-col items-center transition-all">
-                            <i class="fa-solid fa-mars text-blue-500 mb-1"></i><span class="text-[10px] font-bold">DÉFUNT HOMME</span>
-                        </button>
-                        <button onclick="setGender('female')" id="gf" class="p-4 rounded-2xl border-2 border-transparent btn-gender-inactive flex flex-col items-center transition-all">
-                            <i class="fa-solid fa-venus text-pink-500 mb-1"></i><span class="text-[10px] font-bold">DÉFUNTE FEMME</span>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="space-y-1">
-                            <span id="spouse_label" class="text-[10px] text-slate-400">Épouse(s) Musulmane(s)</span>
-                            <input type="number" id="nb_spouses" value="0" class="input-premium w-full p-2 rounded-xl text-center font-bold">
-                        </div>
-                        <div class="space-y-1">
-                            <span class="text-[10px] text-slate-400">Enfants Musulmans</span>
-                            <div class="flex gap-2">
-                                <input type="number" id="nb_sons" placeholder="Fils" class="input-premium w-1/2 p-2 rounded-xl text-center font-bold">
-                                <input type="number" id="nb_dau" placeholder="Filles" class="input-premium w-1/2 p-2 rounded-xl text-center font-bold">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="p-4 rounded-2xl border border-white/5 bg-slate-500/5">
-                            <span class="text-[10px] font-bold text-amber-500 block mb-2 uppercase">Ascendants Musulmans</span>
-                            <div class="space-y-2">
-                                <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" id="fth_alive"> Père</label>
-                                <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" id="mth_alive"> Mère</label>
-                                <div class="pt-2 border-t border-slate-500/20 space-y-2">
-                                    <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer"><input type="checkbox" id="gfp_alive"> Gd-Père Pat.</label>
-                                    <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer"><input type="checkbox" id="gmp_alive"> Gd-Mère Pat.</label>
-                                    <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer"><input type="checkbox" id="gmm_alive"> Gd-Mère Mat.</label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-2xl border border-white/5 bg-slate-500/5">
-                            <span class="text-[10px] font-bold text-blue-500 block mb-2 uppercase">Fratrie Musulmane</span>
-                            <div class="space-y-2">
-                                <div class="flex gap-1"><input type="number" id="nb_fg" placeholder="Fr. G" class="input-premium w-1/2 p-1 text-xs rounded text-center"><input type="number" id="nb_sg" placeholder="Sœ. G" class="input-premium w-1/2 p-1 text-xs rounded text-center"></div>
-                                <div class="flex gap-1"><input type="number" id="nb_fc" placeholder="Fr. C" class="input-premium w-1/2 p-1 text-xs rounded text-center"><input type="number" id="nb_sc" placeholder="Sœ. C" class="input-premium w-1/2 p-1 text-xs rounded text-center"></div>
-                                <input type="number" id="nb_ut" placeholder="Utérins (Total)" class="input-premium w-full p-1 text-xs rounded text-center">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Lexique -->
-                <section class="glass-card rounded-3xl p-6">
-                    <h2 class="text-xs font-black uppercase text-emerald-500 mb-6 flex items-center gap-2">
-                        <i class="fa-solid fa-book-open"></i> Lexique & Règles (Fiqh Al-Mawārīth)
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="lexique-item border-amber-500/30 bg-amber-500/5 md:col-span-2">
-                            <h3 class="text-[10px] font-black text-amber-500 uppercase mb-1">Empêchement : Différence de religion (اختلاف الدين)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400 mb-2">
-                                Un parent non-musulman n'hérite pas de son parent musulman, et inversement. 
-                                Preuve : Le Prophète ﷺ a dit : 
-                            </p>
-                            <p class="arabic text-amber-500 text-sm mb-1 text-right" dir="rtl">« لا يَرِثُ المُسْلِمُ الكافِرَ، ولا الكافِرُ المُسْلِمَ »</p>
-                            <p class="text-[10px] italic text-slate-500">« Le musulman n'hérite pas du mécréant, et le mécréant n'hérite pas du musulman. » (Bukhārī & Muslim)</p>
-                        </div>
-
-                        <div class="lexique-item">
-                            <h3 class="text-[10px] font-black text-emerald-400 uppercase mb-1">Frères/Sœurs Germains (شقائق)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400">Partagent le <strong>même père et la même mère</strong>. Ils sont les plus proches et excluent les consanguins.</p>
-                        </div>
-                        <div class="lexique-item">
-                            <h3 class="text-[10px] font-black text-blue-400 uppercase mb-1">Frères/Sœurs Consanguins (لأب)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400">Partagent le <strong>même père</strong> uniquement. Sont exclus par le fils, le père, ou le frère germain.</p>
-                        </div>
-                        <div class="lexique-item">
-                            <h3 class="text-[10px] font-black text-amber-400 uppercase mb-1">Frères/Sœurs Utérins (لأم)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400">Partagent la <strong>même mère</strong> uniquement. Ils sont les seuls dont les hommes et femmes reçoivent la même part.</p>
-                        </div>
-                        <div class="lexique-item">
-                            <h3 class="text-[10px] font-black text-purple-400 uppercase mb-1">Al-Asaba (العصبة)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400">Ceux qui récupèrent le <strong>résidu</strong>. Priorité : Fils > Petit-fils > Père > Grand-Père > Frères.</p>
-                        </div>
-                        <div class="lexique-item">
-                            <h3 class="text-[10px] font-black text-red-400 uppercase mb-1">Al-Awl (العول)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400">Quand la somme des parts (1/2, 1/3, 1/4...) dépasse 1. On réduit alors proportionnellement chaque part.</p>
-                        </div>
-                        <div class="lexique-item">
-                            <h3 class="text-[10px] font-black text-teal-400 uppercase mb-1">Al-Radd (الرد)</h3>
-                            <p class="text-[11px] leading-relaxed text-slate-400">Quand il reste de l'argent et aucun Asaba. On redistribue alors le surplus aux héritiers à parts fixes (sauf les conjoints).</p>
-                        </div>
-                    </div>
-                </section>
-
-                <button onclick="calculate()" class="w-full py-5 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-3xl shadow-xl transition-all">
-                    EXÉCUTER LE PARTAGE (FIQH SALAFI)
-                </button>
-            </div>
-
-            <!-- Résultats -->
-            <div class="lg:col-span-5">
-                <div id="results-box" class="glass-card rounded-3xl p-6 sticky top-8 hidden">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-xl font-black">Répartition Finale</h2>
-                        <span id="badge-status" class="text-[8px] px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-bold uppercase tracking-widest">Calculé</span>
-                    </div>
-                    
-                    <div id="results-list" class="space-y-3 mb-6"></div>
-
-                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                        <div class="flex justify-between text-[10px] uppercase font-bold text-slate-500 mb-1">
-                            <span>Patrimoine Net Muslim</span>
-                            <span id="res-sum-part"></span>
-                        </div>
-                        <div id="res-total" class="text-3xl font-black text-emerald-500"></div>
-                    </div>
-                </div>
-                
-                <div id="placeholder" class="glass-card rounded-3xl p-12 text-center border-dashed border-white/10 h-full flex flex-col items-center justify-center">
-                    <i class="fa-solid fa-scale-balanced text-4xl text-slate-700 mb-4"></i>
-                    <p class="text-slate-500 text-sm font-light mt-4">
-                        Logiciel basé sur le <span class="font-bold">Talkhīs al-Farā'iḍ</span> de Cheikh Ibn 'Uthaymīn.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-         if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js')
-                .then(reg => console.log('SW prêt'))
-                .catch(err => console.log('Erreur SW', err));
-        });
-    }
-        let deceasedGender = 'male';
-
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            const icon = document.getElementById('theme-icon');
-            icon.className = document.documentElement.classList.contains('dark') ? "fa-solid fa-moon text-xl" : "fa-solid fa-sun text-xl";
-        }
-
-        function setGender(g) {
-            deceasedGender = g;
-            const gm = document.getElementById('gm');
-            const gf = document.getElementById('gf');
-            
-            if(g === 'male') {
-                gm.classList.remove('btn-gender-inactive', 'border-transparent');
-                gm.classList.add('border-blue-500', 'bg-blue-500/10');
-                gf.classList.remove('border-pink-500', 'bg-pink-500/10');
-                gf.classList.add('btn-gender-inactive', 'border-transparent');
-                document.getElementById('spouse_label').innerText = "Épouse(s) Musulmane(s)";
-            } else {
-                gf.classList.remove('btn-gender-inactive', 'border-transparent');
-                gf.classList.add('border-pink-500', 'bg-pink-500/10');
-                gm.classList.remove('border-blue-500', 'bg-blue-500/10');
-                gm.classList.add('btn-gender-inactive', 'border-transparent');
-                document.getElementById('spouse_label').innerText = "Époux Musulman";
-            }
-        }
-
-        function updateNet() {
-            const a = parseFloat(document.getElementById('total_assets').value) || 0;
-            const d = parseFloat(document.getElementById('total_debts').value) || 0;
-            return Math.max(0, a - d);
-        }
-
-        function calculate() {
-            const net = updateNet();
-            if(net <= 0) return;
-
-            const sons = parseInt(document.getElementById('nb_sons').value) || 0;
-            const dau = parseInt(document.getElementById('nb_dau').value) || 0;
-            const sps = parseInt(document.getElementById('nb_spouses').value) || 0;
-            const fth = document.getElementById('fth_alive').checked;
-            const mth = document.getElementById('mth_alive').checked;
-            const gfp = document.getElementById('gfp_alive').checked;
-            const gmp = document.getElementById('gmp_alive').checked;
-            const gmm = document.getElementById('gmm_alive').checked;
-            
-            const fg = parseInt(document.getElementById('nb_fg').value) || 0;
-            const sg = parseInt(document.getElementById('nb_sg').value) || 0;
-            const fc = parseInt(document.getElementById('nb_fc').value) || 0;
-            const sc = parseInt(document.getElementById('nb_sc').value) || 0;
-            const ut = parseInt(document.getElementById('nb_ut').value) || 0;
-
-            let heirs = [];
-            const hasDescMale = (sons > 0); 
-            const hasDesc = (sons > 0 || dau > 0);
-            const hasDescFem = (dau > 0);
-            const totalSiblings = (fg + sg + fc + sc + ut);
-
-            // 1. Conjoint
-            if(sps > 0) {
-                let p = (deceasedGender === 'male') ? (hasDesc ? 1/8 : 1/4) : (hasDesc ? 1/4 : 1/2);
-                heirs.push({id: 'spouse', name: deceasedGender === 'male' ? "Épouse(s)" : "Époux", part: p, count: sps, type: 'f'});
-            }
-
-            // 2. Mère ou Grands-Mères
-            if(mth) {
-                let p = (hasDesc || totalSiblings >= 2) ? 1/6 : 1/3;
-                if(!hasDesc && totalSiblings === 0 && fth) {
-                    p = (1 - (heirs.find(h => h.id === 'spouse')?.part || 0)) / 3;
-                }
-                heirs.push({id: 'mother', name: "Mère", part: p, count: 1, type: 'f'});
-            } else {
-                let gmp_eligible = gmp && !fth && !mth; 
-                let gmm_eligible = gmm && !mth; 
-                if (gmp_eligible && gmm_eligible) {
-                    heirs.push({id: 'gm_share', name: "G-Mères", part: 1/6, count: 2, type: 'f'});
-                } else if (gmp_eligible) {
-                    heirs.push({id: 'gmp', name: "G-Mère Paternelle", part: 1/6, count: 1, type: 'f'});
-                } else if (gmm_eligible) {
-                    heirs.push({id: 'gmm', name: "G-Mère Maternelle", part: 1/6, count: 1, type: 'f'});
-                }
-            }
-
-            // 3. Père ou Grand-Père
-            if(fth) {
-                if(hasDesc) heirs.push({id: 'father_f', name: "Père (Fard)", part: 1/6, count: 1, type: 'f'});
-            } else if(gfp && !hasDescMale) {
-                heirs.push({id: 'gfather_f', name: "G-Père (Fard)", part: 1/6, count: 1, type: 'f'});
-            }
-
-            // 4. Filles (si pas de fils)
-            if(sons === 0 && dau > 0) {
-                heirs.push({id: 'daughters', name: "Fille(s)", part: (dau === 1 ? 1/2 : 2/3), count: dau, type: 'f'});
-            }
-
-            // 5. Utérins
-            if(ut > 0 && !hasDesc && !fth && !gfp) {
-                heirs.push({id: 'uterines', name: "Fratrie Utérine", part: (ut === 1 ? 1/6 : 1/3), count: ut, type: 'f'});
-            }
-
-            // Gestion Al-Awl
-            let sumF = heirs.reduce((acc, h) => acc + h.part, 0);
-            if(sumF > 1.0001) {
-                heirs.forEach(h => h.part = h.part / sumF);
-                document.getElementById('badge-status').innerText = "Al-Awl";
-                sumF = 1;
-            }
-
-            // 6. Asaba (Résidu)
-            let residue = Math.max(0, 1 - sumF);
-            let hasAsaba = false;
-
-            if(residue > 0.0001) {
-                if(sons > 0) {
-                    const shares = (sons * 2) + dau;
-                    heirs.push({name: "Fils", part: (residue/shares)*2*sons, count: sons, type: 'a'});
-                    if(dau > 0) heirs.push({name: "Fille(s) (Asaba)", part: (residue/shares)*dau, count: dau, type: 'a'});
-                    hasAsaba = true;
-                } else if(fth) {
-                    heirs.push({id: 'father_a', name: "Père (Résidu)", part: residue, count: 1, type: 'a'});
-                    hasAsaba = true;
-                } else if(gfp) {
-                    heirs.push({id: 'gfather_a', name: "G-Père (Résidu)", part: residue, count: 1, type: 'a'});
-                    hasAsaba = true;
-                } else if(!fth && !gfp) {
-                    if(fg > 0 || (sg > 0 && hasDescFem)) {
-                        const shares = (fg * 2) + sg;
-                        heirs.push({name: "Frère(s) Germ.", part: (residue/shares)*2*fg, count: fg, type: 'a'});
-                        if(sg > 0) heirs.push({name: "Sœur(s) Germ. (Asaba)", part: (residue/shares)*sg, count: sg, type: 'a'});
-                        hasAsaba = true;
-                    } else if(fc > 0 || (sc > 0 && hasDescFem)) {
-                        const shares = (fc * 2) + sc;
-                        heirs.push({name: "Frère(s) Cons.", part: (residue/shares)*2*fc, count: fc, type: 'a'});
-                        if(sc > 0) heirs.push({name: "Sœur(s) Cons. (Asaba)", part: (residue/shares)*sc, count: sc, type: 'a'});
-                        hasAsaba = true;
-                    }
-                }
-            }
-
-            // Al-Radd
-            let finalSum = heirs.reduce((acc, h) => acc + h.part, 0);
-            if(finalSum < 0.9999 && !hasAsaba) {
-                let raddHeirs = heirs.filter(h => h.id !== 'spouse');
-                let raddSum = raddHeirs.reduce((acc, h) => acc + h.part, 0);
-                if(raddSum > 0) {
-                    let toDistribute = 1 - (heirs.find(h => h.id === 'spouse')?.part || 0);
-                    raddHeirs.forEach(h => h.part = (h.part / raddSum) * toDistribute);
-                    document.getElementById('badge-status').innerText = "Al-Radd";
-                }
-            }
-
-            render(heirs, net);
-        }
-
-        function render(heirs, total) {
-            document.getElementById('placeholder').classList.add('hidden');
-            document.getElementById('results-box').classList.remove('hidden');
-            const list = document.getElementById('results-list');
-            list.innerHTML = "";
-
-            let merged = {};
-            heirs.forEach(h => {
-                let key = h.name.split(' (')[0];
-                if(!merged[key]) merged[key] = {...h, name: key};
-                else merged[key].part += h.part;
-            });
-
-            const sortedHeirs = Object.values(merged).filter(h => h.part > 0);
-            
-            if(sortedHeirs.length === 0) {
-                list.innerHTML = `<p class="text-center text-xs text-amber-500">Aucun héritier musulman éligible.</p>`;
-            } else {
-                sortedHeirs.forEach(h => {
-                    const el = document.createElement('div');
-                    el.className = "p-3 rounded-xl bg-slate-500/5 border border-white/5 flex justify-between items-center";
-                    el.innerHTML = `
-                        <div>
-                            <p class="font-bold text-xs">${h.name}</p>
-                            <p class="text-[8px] opacity-50 uppercase font-black">${(h.part * 100).toFixed(2)}%</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="font-black text-emerald-500 text-sm">${(h.part * total).toLocaleString('fr-FR')} €</p>
-                        </div>
-                    `;
-                    list.appendChild(el);
-                });
-            }
-
-            document.getElementById('res-total').innerText = total.toLocaleString('fr-FR') + " €";
-        }
-    </script>
+<aside id="resultat" aria-label="Partage"></aside>
+</main>
+<a class="barre" href="#resultat" id="barre"><span id="barreTxt"></span><strong>Voir le partage</strong></a>
+<dialog id="note"><div></div><button type="button" class="second">Fermer</button></dialog>
+<script src="assets/calcul.js"></script><script src="assets/livre.js"></script><script src="assets/app.js"></script>
 </body>
 </html>
