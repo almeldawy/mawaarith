@@ -1,5 +1,5 @@
 /* Hors ligne : fichiers servis depuis le réseau si possible, sinon depuis le cache. */
-const CACHE = 'mawaarith-v2';
+const CACHE = 'mawaarith-v3';
 const FICHIERS = ['./', 'index.html', 'manifest.json', 'assets/style.css', 'assets/calcul.js', 'assets/livre.js', 'assets/app.js', 'icon-192.png', 'icon-512.png', 'fonts/fonts.css',
   'fonts/inter-latin-wght-normal.woff2', 'fonts/literata-latin-wght-normal.woff2', 'fonts/literata-latin-ext-wght-normal.woff2', 'fonts/literata-latin-wght-italic.woff2', 'fonts/amiri-arabic-400-normal.woff2', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/amiri-latin-400-normal.woff2', 'fonts/amiri-latin-700-normal.woff2'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

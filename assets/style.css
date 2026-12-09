@@ -63,3 +63,8 @@ dialog{max-width:min(520px,calc(100vw - 32px));border:1px solid var(--trait);bor
 @media(max-width:480px){.duo.argent{grid-template-columns:1fr;gap:0}}
 @media print{.vues{display:none}.part .sous,.part p,.part .frac,aside .net,aside .net b,aside .lien{color:#000}.part .trait{display:none}aside button.lien{display:none!important}main.large aside{display:block}}
 .part .sous span:last-child{white-space:nowrap}
+.avis{margin-top:22px;background:var(--carte);border:2px solid var(--or);border-left-width:8px;border-radius:10px;padding:18px 20px}.avis h2{color:var(--accent);margin-bottom:10px}.avis h2::before{content:"⚠ "}.avis p{margin-bottom:10px}.avis>:last-child{margin-bottom:0}
+.avis .ar{font:400 25px/1.9 Amiri,serif;text-align:right;margin:4px 0 6px}.avis .trad{font-style:italic}
+.avis+main{padding-top:20px}
+@media(max-width:480px){.avis{padding:14px 15px}.avis .ar{font-size:22px}}
+@media print{.avis{border-color:#000;break-inside:avoid}}
